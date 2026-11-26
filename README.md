@@ -1,3 +1,5 @@
+**English** | [Français](README.fr.md)
+
 # DevOps Homelab
 
 ## Overview
@@ -19,9 +21,17 @@ The goal is to progressively build a reliable, reproducible and automated infras
 - [ ] Container orchestration with Kubernetes
 - [ ] Cloud infrastructure
 
+## Completed Milestones
+
+- [x] Automated Hyper-V virtual machine provisioning with PowerShell.
+
 ## Documentation
 
 Technical documentation, architectural decisions, troubleshooting procedures and implementation details will be added throughout the project.
+
+### Infrastructure
+
+- [Hyper-V automated provisioning](docs/en/infrastructure/hyperv-provisioning.md)
 
 ## Project Status
 
