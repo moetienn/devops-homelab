@@ -14,19 +14,17 @@ The objective is to progressively build a reliable, reproducible and automated i
 flowchart TD
     A["Windows Host - Hyper-V"]
     B["WSL 2 - Administration"]
-    C["External Virtual Switch"]
+    C["DevOps-External - Virtual Switch"]
     D["Local Network - DHCP"]
     E["Ubuntu Server 24.04 LTS"]
     F["OpenSSH"]
     G["UFW Firewall"]
     H["Avahi - mDNS"]
-
     A --> B
     A --> C
-    B --> D
-    C --> D
-    C --> E
-    D --> E
+    B --- D
+    C --- D
+    C --- E
     E --> F
     E --> G
     E --> H
@@ -51,10 +49,10 @@ flowchart TD
 ### Infrastructure Provisioning
 
 - Automated Hyper-V virtual machine provisioning using PowerShell.
-- Automated external virtual switch provisioning.
+- External virtual switch provisioning script, tested against an existing switch.
 - Infrastructure prerequisite validation and error handling.
 - Existing resource protection.
-- Repeated switch provisioning without unnecessary modifications.
+- Repeated switch script execution without unnecessary modifications.
 
 ### Linux System Administration
 
@@ -72,7 +70,7 @@ flowchart TD
 
 ### Security
 
-- ED25519 SSH key-based authentication.
+- Ed25519 SSH key-based authentication.
 - SSH server configuration hardening.
 - Disabled remote root login and password authentication.
 - Restricted SSH access to the authorized local IPv4 subnet.
@@ -103,4 +101,101 @@ devops-homelab/
 │       └── 00-hardening.conf
 ├── docs/
 │   ├── en/
-│   └
+│   └── fr/
+├── README.md
+├── README.fr.md
+├── LICENSE
+└── .gitignore
+```
+
+## Documentation
+
+Technical documentation is available in both English and French.
+
+Each document describes implementation choices, configuration procedures, validation results, known limitations and potential improvements.
+
+### Infrastructure
+
+- [Hyper-V infrastructure provisioning](docs/en/infrastructure/hyperv-provisioning.md)
+
+### Linux
+
+- [Ubuntu Server installation](docs/en/linux/ubuntu-server-installation.md)
+
+### Networking
+
+- [Local hostname resolution with mDNS](docs/en/networking/mdns-configuration.md)
+
+### Security
+
+- [SSH hardening and firewall configuration](docs/en/security/ssh-hardening.md)
+
+### Troubleshooting
+
+- [WSL 2 and Hyper-V connectivity troubleshooting](docs/en/troubleshooting/wsl-hyperv-connectivity.md)
+
+## Roadmap
+
+### Phase 1 — Infrastructure Foundation
+
+- [x] Hyper-V virtual machine provisioning
+- [x] PowerShell infrastructure automation
+- [x] Ubuntu Server installation
+
+### Phase 2 — Networking and Security Foundation
+
+- [x] Network connectivity troubleshooting
+- [x] External virtual switch automation
+- [x] SSH remote administration
+- [x] SSH security hardening
+- [x] Firewall configuration automation
+- [x] Local hostname resolution
+- [x] Bilingual technical documentation
+
+### Phase 3 — Linux System Administration
+
+- [ ] Process and resource management
+- [ ] Systemd service management
+- [ ] User and permission management
+- [ ] Filesystems and LVM storage management
+- [ ] System logging and troubleshooting
+- [ ] Advanced Bash automation
+
+### Phase 4 — Application Deployment
+
+- [ ] Backend application deployment
+- [ ] PostgreSQL database administration
+- [ ] Reverse proxy configuration
+- [ ] Application service management
+
+### Future Phases
+
+- [ ] Containerization with Docker
+- [ ] CI/CD pipelines
+- [ ] Configuration management with Ansible
+- [ ] Monitoring and observability
+- [ ] Infrastructure as Code with Terraform
+- [ ] Container orchestration with Kubernetes
+- [ ] Cloud infrastructure
+
+## Engineering Principles
+
+- Automate repetitive infrastructure tasks.
+- Validate configurations before deployment.
+- Preserve existing resources whenever possible.
+- Apply least privilege and defense in depth.
+- Test and document infrastructure changes.
+- Distinguish verified behavior from untested assumptions.
+- Document failures, limitations and troubleshooting procedures.
+
+## Project Status
+
+**In active development.**
+
+The infrastructure, networking and security foundations are operational. End-to-end automated provisioning in a clean environment has not yet been tested.
+
+The next phase focuses on advanced Linux system administration before application deployment.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).
