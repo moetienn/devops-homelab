@@ -139,3 +139,114 @@ sudo ufw default deny routed
 ### Authorized Traffic
 
 | Source | Destination | Protocol | Port |
+|---|---|---|---|
+| 192.168.1.0/24 | Any local address | TCP | 22 |
+| 192.168.1.0/24 | 224.0.0.251 | UDP | 5353 |
+
+The SSH rule restricts remote administration to the authorized IPv4 subnet.
+
+The mDNS rule explicitly permits local multicast hostname resolution.
+
+```bash
+sudo ufw allow from 192.168.1.0/24 \
+    to any port 22 proto tcp
+
+sudo ufw allow from 192.168.1.0/24 \
+    to 224.0.0.251 port 5353 proto udp
+```
+
+IPv6 firewall support was verified in `/etc/default/ufw`.
+
+The firewall was enabled and configured to start automatically during system boot.
+
+## Firewall Automation
+
+The manual firewall configuration procedure was automated using Bash.
+
+Script: [configure-ufw.sh](../../../configurations/firewall/configure-ufw.sh)
+
+The script implements:
+
+- Strict Bash error handling.
+- Root privilege validation.
+- UFW availability validation.
+- IPv6 firewall configuration validation.
+- Centralized configuration variables.
+- Default firewall policy configuration.
+- Restricted SSH and mDNS rules.
+- Automatic firewall activation.
+- Firewall status reporting.
+
+### Execution
+
+Transfer the script to the server:
+
+```bash
+scp configurations/firewall/configure-ufw.sh \
+    devops-server-01:~/
+```
+
+Execute it on the Ubuntu Server:
+
+```bash
+sudo bash ~/configure-ufw.sh
+```
+
+### Idempotence Validation
+
+The script was executed twice consecutively against the existing firewall configuration.
+
+UFW detected the existing rules and returned:
+
+```text
+Skipping adding existing rule
+```
+
+The firewall retained the same two explicit user-defined rules after both executions.
+
+SSH connectivity and mDNS hostname resolution remained operational.
+
+## Validation Results
+
+Validated on November 26, 2026.
+
+| Test | Result |
+|---|---|
+| SSH configuration syntax | Passed |
+| Effective SSH configuration | Passed |
+| Public key authentication | Passed |
+| Password authentication rejection | Passed |
+| Direct root login disabled in configuration | Verified |
+| Bash script syntax | Passed |
+| Firewall script execution | Passed |
+| Repeated execution without duplicate rules | Passed |
+| Firewall enabled at startup | Verified |
+| SSH connectivity after firewall configuration | Passed |
+| mDNS resolution after firewall configuration | Passed |
+| Unauthorized network access rejection | Not tested |
+| Independent IPv6 filtering test | Not tested |
+| Firewall automation on a clean server | Not tested |
+
+## Current Limitations
+
+- Firewall automation preserves existing rules and does not remove unauthorized pre-existing rules.
+- Repeated execution ensures no duplication of identical rules, but does not guarantee complete configuration convergence.
+- Firewall settings are currently specific to the homelab network.
+- The SSH server configuration is deployed manually.
+- Firewall filtering from an unauthorized network has not been independently tested.
+- Built-in UFW rules are not managed by the automation script.
+
+## Future Improvements
+
+- Automated SSH configuration deployment.
+- Parameterized firewall configuration.
+- Configuration management using Ansible.
+- Automated security validation.
+- Centralized authentication log monitoring.
+- SSH brute-force detection and intrusion prevention.
+
+## Related Documentation
+
+- [Ubuntu Server installation](../linux/ubuntu-server-installation.md)
+- [WSL and Hyper-V connectivity troubleshooting](../troubleshooting/wsl-hyperv-connectivity.md)
+- [mDNS configuration](../networking/mdns-configuration.md)

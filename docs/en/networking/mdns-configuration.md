@@ -116,4 +116,45 @@ The server can now be accessed using:
 ssh devops-server-01
 ```
 
-The SSH client resolves the hostname
+The SSH client resolves the hostname before establishing the connection.
+
+IPv4 is explicitly selected to match the current SSH firewall policy.
+
+## Validation Results
+
+| Test | Result |
+|---|---|
+| Avahi hostname resolution | Passed |
+| System hostname resolution | Passed |
+| SSH connection using the mDNS hostname | Passed |
+| SSH connection using the configured alias | Passed |
+| Connectivity after firewall automation | Passed |
+| Resolution following an actual DHCP address change | Not tested |
+
+## Benefits
+
+- No dependency on a manually configured static IP address.
+- No router configuration required.
+- Simplified remote administration.
+- Compatibility with dynamic IPv4 address allocation.
+- Human-readable server identification.
+
+## Current Limitations
+
+- mDNS is primarily intended for local-link communication.
+- Multicast traffic must be supported by the network.
+- The current implementation is validated on a single local subnet using IPv4.
+- Hostname resolution after an actual DHCP address change has not yet been tested.
+- mDNS is not an authenticated naming mechanism and does not replace SSH host key verification.
+
+## Future Improvements
+
+- Centralized DNS infrastructure for larger deployments.
+- Automated hostname resolution validation.
+- Configuration management using Ansible.
+
+## Related Documentation
+
+- [Ubuntu Server installation](../linux/ubuntu-server-installation.md)
+- [WSL and Hyper-V connectivity troubleshooting](../troubleshooting/wsl-hyperv-connectivity.md)
+- [SSH hardening and firewall configuration](../security/ssh-hardening.md)
