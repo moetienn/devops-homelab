@@ -9,7 +9,7 @@ $diskSize = 80GB
 $generation = 2
 $vmPath = "D:\DevOps\VMs"
 $isoPath = "D:\DevOps\ISO\ubuntu-24.04.5-live-server-amd64.iso"
-$switchName = "Default Switch"
+$switchName = "DevOps-External"
 $vhdPath = Join-Path $vmPath "$vmName.vhdx"
 
 # Prerequisites validation
