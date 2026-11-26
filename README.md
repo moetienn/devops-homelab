@@ -1,2 +1,28 @@
-# devops-homelab
-Hands-on DevOps lab focused on Linux infrastructure, containerization, CI/CD, automation, monitoring and Infrastructure as Code.
+# DevOps Homelab
+
+## Overview
+
+A hands-on DevOps laboratory designed to develop practical skills in Linux system administration, networking, infrastructure automation, application deployment, monitoring and security.
+
+The goal is to progressively build a reliable, reproducible and automated infrastructure following industry best practices.
+
+## Roadmap
+
+- [ ] Linux server administration
+- [ ] Networking and security
+- [ ] Application deployment
+- [ ] Containerization with Docker
+- [ ] CI/CD pipelines
+- [ ] Configuration management with Ansible
+- [ ] Monitoring and observability
+- [ ] Infrastructure as Code with Terraform
+- [ ] Container orchestration with Kubernetes
+- [ ] Cloud infrastructure
+
+## Documentation
+
+Technical documentation, architectural decisions, troubleshooting procedures and implementation details will be added throughout the project.
+
+## Project Status
+
+In active development.
